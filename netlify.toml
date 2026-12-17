@@ -1,0 +1,15 @@
+# Netlify publica so o frontend (pasta frontend/)
+[build]
+  base    = "frontend"
+  command = "npm ci && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+  VITE_DEMO = "true"
+  # VITE_API_URL: defina no painel do Netlify com a URL do backend (Render)
+
+[[redirects]]
+  from   = "/*"
+  to     = "/index.html"
+  status = 200

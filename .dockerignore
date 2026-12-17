@@ -3,3 +3,4 @@ target
 .git
 src/main/teste.py
 *.log
+frontend

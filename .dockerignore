@@ -1,0 +1,5 @@
+target
+.idea
+.git
+src/main/teste.py
+*.log

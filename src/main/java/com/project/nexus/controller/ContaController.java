@@ -1,5 +1,6 @@
 package com.project.nexus.controller;
 
+import com.project.nexus.dto.ContaResquestDTO;
 import com.project.nexus.entity.ContaEntity;
 import com.project.nexus.service.ContaService;
 import lombok.RequiredArgsConstructor;
@@ -9,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import java.math.BigDecimal;
 import java.util.List;
 
+// Gestão de contas (área administrativa)
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/conta")
@@ -16,13 +18,11 @@ public class ContaController {
 
     private final ContaService contaService;
 
-    @PostMapping("/clientes/{clienteId}/contas")
-    public ContaEntity cadastrarConta(@PathVariable Long clienteId, @RequestBody ContaEntity conta) {
-
-        return contaService.contaSendoCriada(conta, clienteId);
+    @PostMapping("/contas")
+    @ResponseStatus(HttpStatus.CREATED)
+    public ContaEntity cadastrarConta(@RequestBody ContaResquestDTO conta) {
+        return contaService.contaSendoCriada(conta);
     }
-
-
 
     @GetMapping("/{id}")
     public ContaEntity procurandoConta(@PathVariable Long id) {

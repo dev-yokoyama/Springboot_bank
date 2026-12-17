@@ -7,6 +7,7 @@ import lombok.Setter;
 @Entity
 @Getter
 @Setter
+@Table(name = "cliente")
 public class ClienteEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -19,7 +20,6 @@ public class ClienteEntity {
     private String cpfCnpj;
     @Column(nullable = false)
     private String telefone;
-    @Column(nullable = false)
-    private String endereço;
-
+    @Column(name = "endereco", nullable = false)
+    private String endereco;
 }

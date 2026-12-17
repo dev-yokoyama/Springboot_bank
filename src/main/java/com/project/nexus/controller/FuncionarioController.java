@@ -3,7 +3,7 @@ package com.project.nexus.controller;
 import com.project.nexus.entity.FuncionarioEntity;
 import com.project.nexus.service.FuncionarioService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.RequestEntity;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -17,7 +17,8 @@ public class FuncionarioController {
     private final FuncionarioService funcionarioService;
 
     @PostMapping("/cadastro")
-    public FuncionarioEntity criacao(@RequestBody  FuncionarioEntity funcionario){
+    @ResponseStatus(HttpStatus.CREATED)
+    public FuncionarioEntity criacao(@RequestBody FuncionarioEntity funcionario){
         return funcionarioService.cadastroDeFuncionario(funcionario);
     }
     @GetMapping("/{id}")
@@ -29,7 +30,7 @@ public class FuncionarioController {
         return funcionarioService.lista();
     }
     @PostMapping("/{id}")
-    public FuncionarioEntity update(@PathVariable  FuncionarioEntity funcionario, Long id){
+    public FuncionarioEntity update(@PathVariable Long id, @RequestBody FuncionarioEntity funcionario){
         return funcionarioService.updateDeFuncionario(id, funcionario);
     }
     @DeleteMapping("/{id}")

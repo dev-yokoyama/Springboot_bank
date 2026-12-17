@@ -34,5 +34,6 @@ public class ClienteController {
         clienteService.deleteDeCliente(id);
         return ResponseEntity.noContent().build();
     }
-
+    @GetMapping("/names")
+    public List<String> getAllName(){return clienteService.getAllName();}
 }

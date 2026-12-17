@@ -25,6 +25,10 @@ public class ClienteService {
         return clienteRepository.save(criandoConta);
     }
 
+    public List<String> getAllName(){
+        return clienteRepository.getAllName();
+    }
+    
     // Buscar cliente pelo id
     public ClienteEntity buscandoPorId(Long id) {
         if (id == null) {
@@ -48,7 +52,7 @@ public class ClienteService {
                 .map(clienteExistente -> {
                     clienteExistente.setName(dadosNovo.getName());
                     clienteExistente.setEmail(dadosNovo.getEmail());
-                    clienteExistente.setEndereço(dadosNovo.getEndereço());
+                    clienteExistente.setEndereco(dadosNovo.getEndereco());
                     clienteExistente.setTelefone(dadosNovo.getTelefone());
                     return clienteRepository.save(clienteExistente);
                 })

@@ -24,8 +24,10 @@ public class FuncionarioEntity {
     private String email;
     @Column
     private String telefone;
+    @Enumerated(EnumType.STRING)
     @Column
     private Cargo cargo;
+    @Enumerated(EnumType.STRING)
     @Column
     private Setor setor;
     @Column

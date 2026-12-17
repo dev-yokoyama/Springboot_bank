@@ -36,8 +36,8 @@ public class AgenciaService {
            return agenciaRepository.save(AgenciaExiste);
         }).orElseThrow(() -> new RuntimeException("Agencia nao achada para atualização"));
     }
-    // excluir Agencia
-    public void deletarAgencia(AgenciaEntity agencia){
-        agenciaRepository.delete(agencia);
+    // Excluir agência
+    public void deletarAgencia(Long id){
+        agenciaRepository.deleteById(id);
     }
 }

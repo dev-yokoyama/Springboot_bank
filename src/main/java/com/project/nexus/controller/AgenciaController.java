@@ -28,12 +28,12 @@ public class AgenciaController {
         return agenciaService.listaDeAgencia();
     }
     @PostMapping("/{id}")
-    public AgenciaEntity updateDeAgencia(@PathVariable AgenciaEntity agencia, Long id){
+    public AgenciaEntity updateDeAgencia(@PathVariable Long id, @RequestBody AgenciaEntity agencia){
         return agenciaService.updateDeAgencia(agencia,id);
     }
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteDeAgencia(@PathVariable AgenciaEntity agencia){
-        agenciaService.deletarAgencia(agencia);
+    public ResponseEntity<Void> deleteDeAgencia(@PathVariable Long id){
+        agenciaService.deletarAgencia(id);
         return ResponseEntity.noContent().build();
     }
 }

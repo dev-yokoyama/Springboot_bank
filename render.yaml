@@ -1,0 +1,27 @@
+# Blueprint do Render: New + -> Blueprint -> escolha este repositorio.
+# Ele cria o backend (Docker, plano gratis). Os campos "sync: false" o Render pede na tela.
+services:
+  - type: web
+    name: nexus-backend
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    autoDeploy: true
+    buildFilter:
+      ignoredPaths:
+        - frontend/**
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true      # o Render gera uma chave aleatoria
+      - key: DB_URL              # jdbc:mysql://HOST:PORTA/defaultdb?sslMode=REQUIRED
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: ADMIN_PASSWORD      # senha forte so sua
+        sync: false
+      - key: CORS_ORIGINS        # endereco do Netlify, ex. https://seu-site.netlify.app
+        sync: false
+      - key: SEED_DEMO
+        value: "true"

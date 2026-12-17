@@ -1,5 +1,6 @@
 // Cliente HTTP do Nexus: guarda o token JWT e padroniza os erros da API.
-const BASE = import.meta.env.VITE_API_URL || ''
+// Tira a barra do fim (https://x.onrender.com/ -> https://x.onrender.com)
+const BASE = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '')
 const KEY = 'nexus.session'
 
 export function loadSession() {
@@ -19,6 +20,9 @@ export async function api(path, { method = 'GET', body, auth = true } = {}) {
   if (body !== undefined) headers['Content-Type'] = 'application/json'
   const session = loadSession()
   if (auth && session?.token) headers.Authorization = `Bearer ${session.token}`
+  if (!BASE && import.meta.env.PROD) {
+    throw new ApiError('Site sem backend configurado: defina VITE_API_URL no Netlify e faça um novo deploy.', 0)
+  }
   let res
   try {
     res = await fetch(BASE + path, { method, headers, body: body !== undefined ? JSON.stringify(body) : undefined })
@@ -30,6 +34,9 @@ export async function api(path, { method = 'GET', body, auth = true } = {}) {
   try { data = text ? JSON.parse(text) : null } catch { data = text }
   if (!res.ok) {
     if (res.status === 401 && auth) onUnauthorized()
+    if (res.status === 404 && typeof data !== 'object') {
+      throw new ApiError(`Backend não encontrado em ${BASE || 'este site'}. Confira a VITE_API_URL.`, 404)
+    }
     const msg = (data && (data.mensagem || data.message || data.error)) ||
       (res.status === 403 ? 'Você não tem permissão para isso.' : `Erro ${res.status}`)
     throw new ApiError(msg, res.status)
